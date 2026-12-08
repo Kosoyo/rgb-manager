@@ -169,7 +169,7 @@ section.block{padding:110px 0 0}
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
             Télécharger RGB Manager
           </a>
-          <span class="meta">Version <b>1.0.0</b> · 9 décembre 2026 · 3,8 Mo</span>
+          <span class="meta">Version <b>1.1.0</b> · 9 décembre 2026 · 3,8 Mo</span>
         </div>
       </div>
       <div class="eq" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -237,6 +237,7 @@ section.block{padding:110px 0 0}
           <span class="tag">Pilotable</span>
           <ul>
             <li><b>Contrôleur de ventilateurs RGB Medion</b><span>USB 04D9:A2EC · canal 12 V et canal ARGB de 60 LED</span></li>
+            <li><b>Cartes mères MSI Mystic Light</b><span>Connecteurs JRGB (12 V) et JRAINBOW (ARGB) · B450 à B650, X570, Z490 à Z790</span></li>
             <li><b>Corsair Vengeance RGB PRO, PRO SL, RS, RT et DDR5</b><span>Mode administrateur et pilote PawnIO (fourni avec l'installeur)</span></li>
             <li><b>Corsair Dominator Platinum RGB</b><span>Mêmes conditions que la Vengeance RGB</span></li>
           </ul>
@@ -251,7 +252,7 @@ section.block{padding:110px 0 0}
         <div class="col out">
           <span class="tag">Hors périmètre</span>
           <ul>
-            <li><b>Cartes mères</b><span>Les ventilateurs branchés dessus ne sont pas gérés</span></li>
+            <li><b>LED intégrées aux cartes mères</b><span>Seuls les connecteurs de ventilateurs sont réglés</span></li>
             <li><b>Cartes graphiques, bandes LED</b></li>
             <li><b>Claviers, souris, casques</b></li>
           </ul>
@@ -280,7 +281,7 @@ section.block{padding:110px 0 0}
       <div class="faq">
         <details><summary>Windows affiche « Windows a protégé votre ordinateur »</summary><p>L'installeur n'est pas signé numériquement (projet indépendant). Clique sur « Informations complémentaires » puis « Exécuter quand même ». L'installation se fait dans ton profil, sans droits administrateur.</p></details>
         <details><summary>Pourquoi le mode administrateur ?</summary><p>Seulement pour la RAM RGB : Windows n'ouvre le bus de la mémoire (SMBus) qu'en administrateur, via le petit pilote PawnIO. Les ventilateurs USB fonctionnent sans. RGB Manager propose lui-même de se relancer quand c'est utile.</p></details>
-        <details><summary>Mes ventilateurs sont branchés sur la carte mère</summary><p>Ils ne sont pas gérés : RGB Manager pilote les contrôleurs de ventilateurs et la RAM, pas l'éclairage des cartes mères.</p></details>
+        <details><summary>Mes ventilateurs sont branchés sur la carte mère</summary><p>Sur une carte MSI (Mystic Light), RGB Manager règle les connecteurs JRGB et JRAINBOW : les effets tournent dans la carte, même app fermée. Ferme MSI Center s'il est ouvert, sinon il peut remettre son propre réglage. Les autres marques de cartes mères ne sont pas encore gérées. Si tes ventilateurs sont reliés à un petit boîtier avec télécommande sans câble vers la carte mère, aucun logiciel ne peut les piloter.</p></details>
         <details><summary>Ça marche en même temps qu'iCUE, SignalRGB ou OpenRGB ?</summary><p>Ferme-les avant : deux logiciels qui pilotent le même éclairage se battent, et les couleurs changent sans arrêt.</p></details>
         <details><summary>Mon matériel n'est pas reconnu</summary><p>Dans RGB Manager, va dans Paramètres → À propos → « Copier le rapport matériel », puis colle-le dans un ticket sur <a href="https://github.com/Kosoyo/rgb-manager/issues">GitHub</a>. Il ne contient que la liste du matériel détecté.</p></details>
         <details><summary>Comment le désinstaller ?</summary><p>Paramètres Windows → Applications installées → RGB Manager → Désinstaller. Tes autres logiciels ne sont pas touchés.</p></details>
@@ -292,7 +293,8 @@ section.block{padding:110px 0 0}
     <div class="wrap">
       <div class="head"><span class="n">05</span><h2>Versions</h2><p>L'app se met à jour toute seule : une pastille apparaît quand une nouvelle version sort.</p></div>
       <div class="rels">
-        <article class="rel"><div><b>1.0.0<span class="new">Nouveau</span></b><time datetime="2026-12-09">9 décembre 2026</time></div><ul><li>Premi&#232;re version : d&#233;tection automatique des ventilateurs RGB et des barrettes de RAM RGB, en lecture seule.</li><li>Ventilateurs : contr&#244;leur Medion (USB 04D9:A2EC), r&#233;glage par canal ou ventilateur par ventilateur sur le canal ARGB.</li><li>RAM : Corsair Vengeance RGB PRO / PRO SL / RS / RT / DDR5 et Dominator Platinum RGB (mode administrateur et pilote PawnIO fourni).</li><li>7 effets, couleur RGB ou HEX, luminosit&#233;, vitesse, et synchronisation ventilateurs / RAM / tout.</li><li>Composants non compatibles list&#233;s avec la raison ; aucune modification de tension, jamais d&#39;&#233;criture dans la SPD.</li></ul></article>
+        <article class="rel"><div><b>1.1.0<span class="new">Nouveau</span></b><time datetime="2026-12-09">9 décembre 2026</time></div><ul><li>Ventilateurs branch&#233;s sur une carte m&#232;re MSI (Mystic Light) : connecteurs JRGB (12 V) et JRAINBOW (ARGB) d&#233;tect&#233;s et r&#233;glables.</li><li>Effets int&#233;gr&#233;s &#224; la carte : couleur fixe, respiration, stroboscope, arc-en-ciel et cycle de couleurs, gard&#233;s m&#234;me app ferm&#233;e.</li><li>Seuls les connecteurs r&#233;gl&#233;s dans l&#39;app sont modifi&#233;s : les LED de la carte et le reste de sa configuration ne bougent pas.</li><li>Rapport mat&#233;riel plus pr&#233;cis (vraie version de Windows, d&#233;tail de la carte MSI).</li></ul></article>
+        <article class="rel"><div><b>1.0.0</b><time datetime="2026-12-09">9 décembre 2026</time></div><ul><li>Premi&#232;re version : d&#233;tection automatique des ventilateurs RGB et des barrettes de RAM RGB, en lecture seule.</li><li>Ventilateurs : contr&#244;leur Medion (USB 04D9:A2EC), r&#233;glage par canal ou ventilateur par ventilateur sur le canal ARGB.</li><li>RAM : Corsair Vengeance RGB PRO / PRO SL / RS / RT / DDR5 et Dominator Platinum RGB (mode administrateur et pilote PawnIO fourni).</li><li>7 effets, couleur RGB ou HEX, luminosit&#233;, vitesse, et synchronisation ventilateurs / RAM / tout.</li><li>Composants non compatibles list&#233;s avec la raison ; aucune modification de tension, jamais d&#39;&#233;criture dans la SPD.</li></ul></article>
       </div>
     </div>
   </section>
@@ -300,8 +302,8 @@ section.block{padding:110px 0 0}
 
 <footer class="end">
   <div class="wrap">
-    <div class="dl"><a class="btn small" href="https://github.com/Kosoyo/rgb-manager/releases/latest/download/RGBManager-Setup.exe">Télécharger · 1.0.0</a><span>Windows 10 et 11 · 64 bits</span></div>
-    <div>Projet indépendant, non affilié à Medion, Corsair ni aux autres marques citées. · <a href="https://github.com/Kosoyo/rgb-manager">GitHub</a></div>
+    <div class="dl"><a class="btn small" href="https://github.com/Kosoyo/rgb-manager/releases/latest/download/RGBManager-Setup.exe">Télécharger · 1.1.0</a><span>Windows 10 et 11 · 64 bits</span></div>
+    <div>Projet indépendant, non affilié à Medion, MSI, Corsair ni aux autres marques citées. · <a href="https://github.com/Kosoyo/rgb-manager">GitHub</a></div>
   </div>
 </footer>
 
