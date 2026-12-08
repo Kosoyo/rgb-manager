@@ -1,0 +1,12 @@
+{
+    "version":  "1.0.0",
+    "date":  "2026-12-09",
+    "url":  "https://github.com/Kosoyo/rgb-manager/releases/download/v1.0.0/RGBManager-Setup.exe",
+    "notes":  [
+                  "Première version : détection automatique des ventilateurs RGB et des barrettes de RAM RGB, en lecture seule.",
+                  "Ventilateurs : contrôleur Medion (USB 04D9:A2EC), réglage par canal ou ventilateur par ventilateur sur le canal ARGB.",
+                  "RAM : Corsair Vengeance RGB PRO / PRO SL / RS / RT / DDR5 et Dominator Platinum RGB (mode administrateur et pilote PawnIO fourni).",
+                  "7 effets, couleur RGB ou HEX, luminosité, vitesse, et synchronisation ventilateurs / RAM / tout.",
+                  "Composants non compatibles listés avec la raison ; aucune modification de tension, jamais d\u0027écriture dans la SPD."
+              ]
+}
